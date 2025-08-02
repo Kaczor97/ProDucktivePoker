@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poker Tables - ProDucktive Poker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tables.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <div class="logo-icon">🦆</div>
+                <span>ProDucktive Poker</span>
+            </div>
+            <div class="nav-menu">
+                <a href="tables.html" class="nav-link">Table List</a>
+                <a href="#" class="nav-link">How to Play</a>
+                <a href="#" class="nav-link">Leaderboard</a>
+                <button class="btn-login" onclick="openAuthModal()">Login</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Choose Your Table</h1>
+            <p>Select from our variety of poker tables and start playing Texas Hold'em</p>
+        </div>
+    </header>
+
+    <!-- Table Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="stakeFilter">Stake Level:</label>
+                    <select id="stakeFilter" onchange="filterTables()">
+                        <option value="all">All Stakes</option>
+                        <option value="micro">Micro (1-10 DD)</option>
+                        <option value="low">Low (10-100 DD)</option>
+                        <option value="medium">Medium (100-1000 DD)</option>
+                        <option value="high">High (1000+ DD)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="playersFilter">Players:</label>
+                    <select id="playersFilter" onchange="filterTables()">
+                        <option value="all">Any</option>
+                        <option value="2-4">2-4 Players</option>
+                        <option value="5-6">5-6 Players</option>
+                        <option value="7-8">7-8 Players</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="speedFilter">Game Speed:</label>
+                    <select id="speedFilter" onchange="filterTables()">
+                        <option value="all">Any Speed</option>
+                        <option value="slow">Slow</option>
+                        <option value="normal">Normal</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tables Grid -->
+    <section class="tables-section">
+        <div class="container">
+            <div class="tables-grid" id="tablesGrid">
+                <!-- Tables will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="activeTables">24</div>
+                        <div class="stat-label">Active Tables</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalPlayers">156</div>
+                        <div class="stat-label">Players Online</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalPot">2.4M</div>
+                        <div class="stat-label">Total Pot Value</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="handsPlayed">45K</div>
+                        <div class="stat-label">Hands Today</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">🦆</div>
+                        <span>ProDucktive Poker</span>
+                    </div>
+                    <p>The ultimate free-to-play poker experience</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="#">How to Play</a>
+                    <a href="#">Leaderboard</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Responsible Gaming</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ProDucktive Poker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                </div>
+                
+                <div id="loginTab" class="auth-tab active">
+                    <form class="auth-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginUsername">Username</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                </div>
+                
+                <div id="registerTab" class="auth-tab">
+                    <form class="auth-form" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="registerUsername">Username</label>
+                            <input type="text" id="registerUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="tables.js"></script>
+</body>
+</html> 

@@ -1,0 +1,859 @@
+/* Game Header */
+.game-header {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-back {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid #374151;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    background: #374151;
+    color: white;
+}
+
+.table-info h2 {
+    color: white;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.table-status {
+    color: #4ade80;
+    font-size: 0.9rem;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.user-details {
+    color: white;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.balance {
+    color: #4ade80;
+    font-size: 0.8rem;
+}
+
+.btn-settings {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-settings:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Game Container */
+.game-container {
+    padding-top: 80px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Poker Table */
+.poker-table {
+    width: 90vw;
+    max-width: 1200px;
+    height: 60vh;
+    max-height: 600px;
+    background: radial-gradient(ellipse at center, #1e3a8a 0%, #1e40af 50%, #1e3a8a 100%);
+    border: 8px solid #334155;
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+    box-shadow: 
+        0 0 50px rgba(0, 0, 0, 0.8),
+        inset 0 0 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.poker-table::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Player Positions */
+.player-position {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.player-position.active {
+    transform: scale(1.05);
+}
+
+.player-position.current-player {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+}
+
+.player-1 { top: 5%; left: 50%; transform: translateX(-50%); }
+.player-2 { top: 15%; right: 15%; }
+.player-3 { bottom: 15%; right: 15%; }
+.player-4 { bottom: 5%; left: 50%; transform: translateX(-50%); }
+.player-5 { bottom: 15%; left: 15%; }
+.player-6 { top: 15%; left: 15%; }
+
+/* Player Avatar */
+.player-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    border: 3px solid #1e293b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Player Info Container - Rounded Rectangle */
+.player-info {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #fbbf24;
+    border-radius: 12px;
+    padding: 10px 15px;
+    text-align: center;
+    min-width: 140px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.player-name {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.player-stack {
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.duck-icon {
+    opacity: 0.6;
+    font-size: 0.7rem;
+}
+
+/* Current player indicator - red blinking frame */
+@keyframes blink {
+    0%, 50% { border-color: #fbbf24; }
+    51%, 100% { border-color: #ef4444; }
+}
+
+/* Player Cards - Above the rectangle */
+.player-cards {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.card {
+    width: 35px;
+    height: 50px;
+    background: white;
+    border: 2px solid #1e293b;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e3a8a 100%);
+    border: 2px solid #1e293b;
+    color: white;
+    font-size: 0.6rem;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.card-back::before {
+    content: '♠\A♣\A♥\A♦';
+    white-space: pre;
+    font-size: 0.5rem;
+    line-height: 0.8;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+}
+
+.card-back::after {
+    content: '♠\A♣\A♥\A♦';
+    white-space: pre;
+    font-size: 0.5rem;
+    line-height: 0.8;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    transform: rotate(180deg);
+}
+
+.card.hearts { color: #ef4444; }
+.card.diamonds { color: #f97316; }
+.card.clubs { color: #22c55e; }
+.card.spades { color: #3b82f6; }
+
+/* Player Bet */
+.player-bet {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #4ade80;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* Dealer Badge */
+.dealer-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #ef4444;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+}
+
+/* Current Player Indicator */
+.current-player-indicator {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 3px solid #fbbf24;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Central Area */
+.central-area {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 5;
+}
+
+/* Pot Display */
+.pot-display {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 12px 20px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.pot-label {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pot-amount {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Community Cards */
+.community-cards {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.dealer-button {
+    width: 30px;
+    height: 30px;
+    background: #ef4444;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-right: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card-slot {
+    width: 45px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.card-slot.has-card {
+    background: white;
+    border: 2px solid #1e293b;
+    color: #1e293b;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Game Phase */
+.game-phase {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fbbf24;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Action Panel - Bottom Left */
+.action-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.action-info {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.current-action {
+    color: #fbbf24;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.action-timer {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+/* Action Buttons - Bottom Left */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.btn-action {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-fold {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+    border: 2px solid #dc2626;
+}
+
+.btn-fold:hover {
+    background: linear-gradient(135deg, #b91c1c, #991b1b);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.btn-check {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    color: white;
+    border: 2px solid #8b4513;
+}
+
+.btn-check:hover {
+    background: linear-gradient(135deg, #a0522d, #cd853f);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+.btn-call {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    color: white;
+    border: 2px solid #8b4513;
+}
+
+.btn-call:hover {
+    background: linear-gradient(135deg, #a0522d, #cd853f);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+.btn-raise {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    color: white;
+    border: 2px solid #8b4513;
+}
+
+.btn-raise:hover {
+    background: linear-gradient(135deg, #a0522d, #cd853f);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+/* Betting Controls - Bottom Right */
+.betting-controls {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #ef4444;
+    border-radius: 12px;
+    padding: 20px;
+    margin-left: 20px;
+    min-width: 250px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.slider-labels span {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bet-slider {
+    width: 100%;
+    height: 8px;
+    background: #374151;
+    border-radius: 4px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.bet-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: #87CEEB;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffffff;
+}
+
+.bet-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: #87CEEB;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    -moz-appearance: none;
+}
+
+.bet-amount-display {
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ef4444;
+}
+
+/* Player Hand */
+.player-hand {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+}
+
+.hand-label {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hand-cards {
+    display: flex;
+    gap: 8px;
+}
+
+.hand-cards .card {
+    width: 40px;
+    height: 55px;
+    font-size: 0.9rem;
+}
+
+/* Chat functionality removed */
+
+
+
+/* Settings Modal */
+.settings-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.settings-modal h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.settings-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.setting-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.settings-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* History Modal */
+.history-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.history-modal h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .poker-table {
+        width: 95vw;
+        height: 55vh;
+    }
+    
+    .player-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .player-info {
+        min-width: 90px;
+        padding: 6px 10px;
+    }
+    
+    .card {
+        width: 32px;
+        height: 45px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-container {
+        padding-top: 70px;
+    }
+    
+    .poker-table {
+        width: 98vw;
+        height: 50vh;
+        border-width: 6px;
+    }
+    
+    .player-position {
+        gap: 6px;
+    }
+    
+    .player-1 { top: 2%; }
+    .player-2 { top: 12%; right: 10%; }
+    .player-3 { bottom: 12%; right: 10%; }
+    .player-4 { bottom: 2%; }
+    .player-5 { bottom: 12%; left: 10%; }
+    .player-6 { top: 12%; left: 10%; }
+    
+    .action-panel {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+        padding: 15px;
+    }
+    
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .btn-action {
+        flex: 1 1 calc(50% - 5px);
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .player-hand {
+        bottom: 10px;
+        left: 10px;
+        padding: 12px;
+    }
+    
+    .hand-cards .card {
+        width: 35px;
+        height: 48px;
+        font-size: 0.8rem;
+    }
+    
+    .game-chat {
+        right: 10px;
+        width: 250px;
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .poker-table {
+        width: 100vw;
+        height: 45vh;
+        border-width: 4px;
+    }
+    
+    .player-position {
+        gap: 4px;
+    }
+    
+    .player-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .player-info {
+        min-width: 80px;
+        padding: 5px 8px;
+    }
+    
+    .card {
+        width: 28px;
+        height: 40px;
+        font-size: 0.6rem;
+    }
+    
+    .pot-display {
+        padding: 8px 15px;
+    }
+    
+    .pot-amount {
+        font-size: 1rem;
+    }
+    
+    .action-panel {
+        padding: 12px;
+    }
+    
+    .action-buttons {
+        gap: 8px;
+    }
+    
+    .btn-action {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+} 

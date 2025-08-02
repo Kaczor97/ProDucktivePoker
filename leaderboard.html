@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - ProDucktive Poker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="leaderboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <div class="logo-icon">🦆</div>
+                <span>ProDucktive Poker</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tables.html" class="nav-link">Tables</a>
+                <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
+                <button class="btn-login" onclick="openAuthModal()">Login</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Leaderboard Header -->
+    <header class="leaderboard-header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="page-title">🏆 Leaderboard</h1>
+                <p class="page-subtitle">Top players competing for Duck Dollars supremacy</p>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalPlayers">0</span>
+                        <span class="stat-label">Total Players</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalDD">0</span>
+                        <span class="stat-label">Total Duck Dollars</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="avgBalance">0</span>
+                        <span class="stat-label">Average Balance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Leaderboard Content -->
+    <main class="leaderboard-content">
+        <div class="container">
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label for="timeFilter">Time Period:</label>
+                    <select id="timeFilter" onchange="filterLeaderboard()">
+                        <option value="all">All Time</option>
+                        <option value="month">This Month</option>
+                        <option value="week">This Week</option>
+                        <option value="today">Today</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy" onchange="filterLeaderboard()">
+                        <option value="balance">Duck Dollars</option>
+                        <option value="hands">Hands Played</option>
+                        <option value="wins">Total Wins</option>
+                        <option value="winrate">Win Rate</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input type="text" id="playerSearch" placeholder="Search players..." onkeyup="searchPlayers()">
+                </div>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="leaderboard-table">
+                <div class="table-header">
+                    <div class="rank-col">Rank</div>
+                    <div class="player-col">Player</div>
+                    <div class="balance-col">Duck Dollars</div>
+                    <div class="hands-col">Hands</div>
+                    <div class="wins-col">Wins</div>
+                    <div class="winrate-col">Win Rate</div>
+                    <div class="status-col">Status</div>
+                </div>
+                
+                <div class="table-body" id="leaderboardBody">
+                    <!-- Leaderboard entries will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🏆</div>
+                <h3>No Players Found</h3>
+                <p>No players match your current filters. Try adjusting your search criteria.</p>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Loading leaderboard...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Top 3 Podium -->
+    <section class="podium-section">
+        <div class="container">
+            <h2 class="podium-title">🏅 Top 3 Champions</h2>
+            <div class="podium">
+                <div class="podium-place second-place" id="secondPlace">
+                    <div class="podium-rank">2</div>
+                    <div class="podium-player">
+                        <div class="player-avatar">🦆</div>
+                        <div class="player-info">
+                            <div class="player-name">Loading...</div>
+                            <div class="player-balance">🦆 0 DD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="podium-place first-place" id="firstPlace">
+                    <div class="podium-rank">1</div>
+                    <div class="podium-player">
+                        <div class="player-avatar">👑</div>
+                        <div class="player-info">
+                            <div class="player-name">Loading...</div>
+                            <div class="player-balance">🦆 0 DD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="podium-place third-place" id="thirdPlace">
+                    <div class="podium-rank">3</div>
+                    <div class="podium-player">
+                        <div class="player-avatar">🦆</div>
+                        <div class="player-info">
+                            <div class="player-name">Loading...</div>
+                            <div class="player-balance">🦆 0 DD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="recent-activity">
+        <div class="container">
+            <h2 class="section-title">🔥 Recent Activity</h2>
+            <div class="activity-list" id="activityList">
+                <!-- Activity items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ProDucktive Poker</h3>
+                    <p>Experience the thrill of professional poker without the risk. Join thousands of players competing for Duck Dollars.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="tables.html">Tables</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                    <a href="#" onclick="openAuthModal()">Login</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ProDucktive Poker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                </div>
+                
+                <div id="loginTab" class="auth-tab active">
+                    <form class="auth-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginUsername">Username</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Login</button>
+                    </form>
+                </div>
+                
+                <div id="registerTab" class="auth-tab">
+                    <form class="auth-form" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="registerUsername">Username</label>
+                            <input type="text" id="registerUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+    <script src="leaderboard.js"></script>
+</body>
+</html> 

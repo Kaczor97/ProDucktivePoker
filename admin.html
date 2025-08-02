@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - ProDucktive Poker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <div class="logo-icon">🦆</div>
+                <span>ProDucktive Poker - Admin</span>
+            </div>
+            <div class="nav-menu">
+                <a href="tables.html" class="nav-link">Table List</a>
+                <button class="btn-login" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <h1>Admin Panel</h1>
+            <p>Manage tables, users, and system settings</p>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container">
+        <div class="container">
+            <!-- Stats Overview -->
+            <section class="stats-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalUsers">0</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="activeTables">0</div>
+                            <div class="stat-label">Active Tables</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalBalance">0</div>
+                            <div class="stat-label">Total Duck Dollars</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="handsPlayed">0</div>
+                            <div class="stat-label">Hands Played Today</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Tabs -->
+            <section class="admin-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchAdminTab('users')">User Management</button>
+                    <button class="tab-btn" onclick="switchAdminTab('tables')">Table Management</button>
+                    <button class="tab-btn" onclick="switchAdminTab('system')">System Settings</button>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="usersTab" class="admin-tab active">
+                    <div class="tab-header">
+                        <h2>User Management</h2>
+                        <button class="btn-primary" onclick="openAddUserModal()">Add New User</button>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="userSearch" placeholder="Search users..." onkeyup="searchUsers()">
+                        <select id="userFilter" onchange="filterUsers()">
+                            <option value="all">All Users</option>
+                            <option value="admin">Admins</option>
+                            <option value="player">Players</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Balance</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tables Tab -->
+                <div id="tablesTab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>Table Management</h2>
+                        <button class="btn-primary" onclick="openAddTableModal()">Create New Table</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Table Name</th>
+                                    <th>Status</th>
+                                    <th>Players</th>
+                                    <th>Entry Fee</th>
+                                    <th>Min Bet</th>
+                                    <th>Max Bet</th>
+                                    <th>Blinds</th>
+                                    <th>Ante</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablesTableBody">
+                                <!-- Tables will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- System Tab -->
+                <div id="systemTab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>System Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3>General Settings</h3>
+                            <div class="setting-group">
+                                <label>Default Starting Balance</label>
+                                <input type="number" id="defaultBalance" value="1000" min="0">
+                            </div>
+                            <div class="setting-group">
+                                <label>Max Players per Table</label>
+                                <input type="number" id="maxPlayers" value="8" min="2" max="10">
+                            </div>
+                            <div class="setting-group">
+                                <label>Action Timeout (seconds)</label>
+                                <input type="number" id="actionTimeout" value="30" min="10" max="120">
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3>Game Settings</h3>
+                            <div class="setting-group">
+                                <label>Auto-shuffle after each hand</label>
+                                <input type="checkbox" id="autoShuffle" checked>
+                            </div>
+                            <div class="setting-group">
+                                <label>Show hand history to all players</label>
+                                <input type="checkbox" id="showHistory" checked>
+                            </div>
+                            <div class="setting-group">
+                                <label>Enable chat system</label>
+                                <input type="checkbox" id="enableChat" checked>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3>Maintenance</h3>
+                            <div class="setting-group">
+                                <button class="btn-secondary" onclick="backupData()">Backup Data</button>
+                            </div>
+                            <div class="setting-group">
+                                <button class="btn-secondary" onclick="clearLogs()">Clear Logs</button>
+                            </div>
+                            <div class="setting-group">
+                                <button class="btn-danger" onclick="resetSystem()">Reset System</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                        <button class="btn-secondary" onclick="resetSettings()">Reset to Default</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddUserModal()">&times;</span>
+            <h3>Add New User</h3>
+            <form id="addUserForm" onsubmit="addUser(event)">
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" id="newUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="newEmail">Email</label>
+                    <input type="email" id="newEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newBalance">Starting Balance</label>
+                    <input type="number" id="newBalance" value="1000" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="newRole">Role</label>
+                    <select id="newRole" required>
+                        <option value="player">Player</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddUserModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Table Modal -->
+    <div id="addTableModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddTableModal()">&times;</span>
+            <h3>Create New Table</h3>
+            <form id="addTableForm" onsubmit="addTable(event)">
+                <div class="form-group">
+                    <label for="tableName">Table Name</label>
+                    <input type="text" id="tableName" required>
+                </div>
+                <div class="form-group">
+                    <label for="entryFee">Entry Fee (DD)</label>
+                    <input type="number" id="entryFee" value="10" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="minBet">Minimum Bet (DD)</label>
+                    <input type="number" id="minBet" value="1" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="maxBet">Maximum Bet (DD)</label>
+                    <input type="number" id="maxBet" value="100" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="maxPlayers">Maximum Players</label>
+                    <input type="number" id="maxPlayers" value="8" min="2" max="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="gameSpeed">Game Speed</label>
+                    <select id="gameSpeed" required>
+                        <option value="slow">Slow</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="smallBlind">Small Blind (DD)</label>
+                    <input type="number" id="smallBlind" value="25" min="1" required>
+                    <small>Big blind will be 2x small blind</small>
+                </div>
+                <div class="form-group">
+                    <label for="ante">Ante (DD)</label>
+                    <input type="number" id="ante" value="0" min="0" required>
+                    <small>Can be 0 for no ante</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddTableModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Table</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditUserModal()">&times;</span>
+            <h3>Edit User</h3>
+            <form id="editUserForm" onsubmit="updateUser(event)">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBalance">Balance</label>
+                    <input type="number" id="editBalance" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="editRole">Role</label>
+                    <select id="editRole" required>
+                        <option value="player">Player</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditUserModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Update User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            <div class="form-actions">
+                <button class="btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                <button class="btn-danger" id="confirmActionBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html> 
